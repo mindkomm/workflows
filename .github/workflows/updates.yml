@@ -65,10 +65,14 @@ jobs:
       # needed. INSTALL_AND_CACHE: false skips that step but still gives us
       # the right PHP runtime + composer binary (the phar will run `composer
       # update` itself against the consumer's composer.json).
+      # COMPOSER_CONFIG writes the org-wide registries (Private Packagist,
+      # wp-packages, SatisPress…) to the global config, so projects that
+      # don't declare `repositories` in composer.json still resolve.
       - uses: mindkomm/workflows/.github/actions/composer@main
         with:
           PHP_VERSION: ${{ inputs.php-version }}
           INSTALL_AND_CACHE: 'false'
+          COMPOSER_CONFIG: ${{ vars.COMPOSER_CONFIG_JSON }}
 
       - name: Fetch mind-cli phar
         env:
