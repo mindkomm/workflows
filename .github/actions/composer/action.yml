@@ -43,7 +43,10 @@ runs:
     - name: Set Composer global config
       shell: bash
       if: ${{ inputs.COMPOSER_CONFIG }}
-      run: echo $COMPOSER_CONFIG > $(composer -n config --global home)/config.json
+      run: |
+        home="$(composer -n config --global home)"
+        mkdir -p "$home"
+        printf '%s' "$COMPOSER_CONFIG" > "$home/config.json"
       env:
         COMPOSER_CONFIG: ${{ inputs.COMPOSER_CONFIG }}
 
